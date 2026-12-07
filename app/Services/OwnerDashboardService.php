@@ -195,6 +195,7 @@ class OwnerDashboardService
         $categories = DB::table('assessment_details as ad')
             ->join('assessments as a', 'ad.assessment_id', '=', 'a.id')
             ->select('ad.type', DB::raw('COUNT(DISTINCT a.child_id) as count'))
+            ->where('ad.type', '!=', 'umum')
             ->whereYear('a.created_at', $year)
             ->whereMonth('a.created_at', $month)
             ->groupBy('ad.type')

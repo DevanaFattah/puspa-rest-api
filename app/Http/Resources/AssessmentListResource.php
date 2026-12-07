@@ -49,7 +49,9 @@ class AssessmentListResource extends JsonResource
             ->unique()
             ->implode(', ');
 
-        $adminName = $details->first()?->admin?->admin_name;
+        $adminName = $details->first(fn($d) => !empty($d->admin?->admin_name))?->admin?->admin_name
+            ?? $details->whereNotNull('admin_id')->first()?->admin?->admin_name
+            ?? $details->first()?->admin?->admin_name;
 
         $firstDetailId = $details->first()?->id;
 
@@ -72,7 +74,7 @@ class AssessmentListResource extends JsonResource
             'scheduled_date' => $scheduled->format('d/m/Y'),
             'scheduled_time' => $scheduled->format('H.i'),
             'completed_at' => $completedAtStr,
-            'status' => $this->status,
+            'status' => $completedDetail ? 'completed' : $this->status,
         ];
     }
 }
