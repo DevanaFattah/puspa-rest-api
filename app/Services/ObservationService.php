@@ -29,7 +29,7 @@ class ObservationService
         $date = $filters['date'] ?? '';
 
         $user = auth()->user();
-        $isStaff = $user && ($user->hasRole('admin') || $user->hasRole('owner') || $user->hasRole('manager'));
+        $isStaff = $user && ($user->can('access_admin') || $user->hasRole('owner') || $user->hasRole('manager'));
         $therapistId = null;
         if (!$isStaff && $user && ($user->hasRole('terapis') || $user->hasRole('asesor'))) {
             $therapistId = $user->therapist?->id;

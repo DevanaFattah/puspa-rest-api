@@ -88,7 +88,7 @@ class TherapySoapController extends Controller
         $user = $request->user();
         $filters = $request->validated();
 
-        if (!$user->hasRole('admin')) {
+        if (!$user->can('access_admin')) {
             $therapist = $user->therapist;
             if (!$therapist) {
                 return $this->errorResponse('Therapist profile tidak ditemukan', [], 404);
@@ -120,7 +120,7 @@ class TherapySoapController extends Controller
         $user = $request->user();
         $filters = $request->all();
 
-        if (!$user->hasRole('admin')) {
+        if (!$user->can('access_admin')) {
             $therapist = $user->therapist;
             if (!$therapist) {
                 return $this->errorResponse('Therapist profile tidak ditemukan', [], 404);

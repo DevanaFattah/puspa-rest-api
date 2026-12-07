@@ -28,17 +28,18 @@ class ActivateAdminWithRoleAction
             Role::firstOrCreate(['name' => 'owner', 'guard_name' => 'api']);
 
             if (!empty($roleNameOrId)) {
-                // Determine target role by id or name
+                // Determine target role by id, name, or display_name
                 $targetRole = Role::where('name', $roleNameOrId)
                     ->orWhere('id', $roleNameOrId)
+                    ->orWhere('display_name', $roleNameOrId)
                     ->first();
 
-                // Map UI role IDs if applicable (e.g. "keuangan" => "Admin Keuangan")
+                // Map UI role IDs if applicable (e.g. "keuangan" => "admin-keuangan")
                 if (!$targetRole) {
                     $aliases = [
-                        'keuangan' => 'Admin Keuangan',
-                        'presensi' => 'Admin Presensi',
-                        'layanan' => 'Admin Layanan',
+                        'keuangan' => 'admin-keuangan',
+                        'presensi' => 'admin-presensi',
+                        'layanan' => 'admin-layanan',
                     ];
                     if (isset($aliases[strtolower($roleNameOrId)])) {
                         $targetRole = Role::where('name', $aliases[strtolower($roleNameOrId)])->first();
@@ -46,18 +47,17 @@ class ActivateAdminWithRoleAction
                 }
 
                 if ($targetRole) {
-                    // Assign target role and ensure base 'admin' capability is present
-                    $rolesToSync = array_unique([$targetRole->name, 'admin']);
-                    $user->syncRoles($rolesToSync);
+                    // Single role per user: assign only the target role
+                    $user->syncRoles([$targetRole->name]);
                 } else {
                     // Fallback to default admin role
                     if (!$user->hasRole('admin', 'api')) {
-                        $user->assignRole('admin');
+                        $user->syncRoles(['admin']);
                     }
                 }
             } else {
                 if (!$user->hasRole('admin', 'api')) {
-                    $user->assignRole('admin');
+                    $user->syncRoles(['admin']);
                 }
             }
 
@@ -65,4 +65,3 @@ class ActivateAdminWithRoleAction
         });
     }
 }
-

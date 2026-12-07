@@ -13,7 +13,7 @@ class GetTherapySessionDetailAction
     {
         $user = auth()->user();
         $isSupervisory = $user && (
-            $user->hasRole('admin') ||
+            $user->can('access_admin') ||
             $user->hasRole('owner') ||
             $user->hasRole('asesor') ||
             $user->hasRole('kepala_terapis')

@@ -18,15 +18,18 @@ class AdminTypesSeeder extends Seeder
 
         $defaultAdminTypes = [
             [
-                'name' => 'Admin Keuangan',
+                'name' => 'admin-keuangan',
+                'display_name' => 'Admin Keuangan',
                 'checkedIds' => ['dashboard', 'admin', 'keuangan', 'ubah_profile', 'ubah_password'],
             ],
             [
-                'name' => 'Admin Presensi',
+                'name' => 'admin-presensi',
+                'display_name' => 'Admin Presensi',
                 'checkedIds' => ['dashboard', 'terapis', 'pasien_anak', 'presensi', 'ubah_profile', 'ubah_password'],
             ],
             [
-                'name' => 'Admin Layanan',
+                'name' => 'admin-layanan',
+                'display_name' => 'Admin Layanan',
                 'checkedIds' => [
                     'dashboard',
                     'terapis',
@@ -42,12 +45,29 @@ class AdminTypesSeeder extends Seeder
         ];
 
         foreach ($defaultAdminTypes as $item) {
-            $role = Role::firstOrCreate([
-                'name' => $item['name'],
-                'guard_name' => 'api',
-            ]);
+            $role = Role::firstOrCreate(
+                [
+                    'name' => $item['name'],
+                    'guard_name' => 'api',
+                ],
+                [
+                    'display_name' => $item['display_name'],
+                ]
+            );
+
+            if ($role->display_name !== $item['display_name']) {
+                $role->display_name = $item['display_name'];
+                $role->save();
+            }
 
             $permissionNames = AdminMenuPermissionMap::menuIdsToPermissions($item['checkedIds']);
+            foreach ($permissionNames as $permName) {
+                Permission::firstOrCreate([
+                    'name' => $permName,
+                    'guard_name' => 'api',
+                ]);
+            }
+
             $permissions = Permission::whereIn('name', $permissionNames)
                 ->where('guard_name', 'api')
                 ->get();

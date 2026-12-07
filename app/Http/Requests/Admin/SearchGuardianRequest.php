@@ -8,7 +8,7 @@ class SearchGuardianRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return $this->user()?->hasRole(['admin', 'owner', 'manager']) ?? false;
+        return true;
     }
 
     public function rules(): array

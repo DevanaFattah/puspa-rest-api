@@ -4,6 +4,7 @@ namespace App\Actions\Owner;
 
 use App\Support\AdminMenuPermissionMap;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role;
 
@@ -15,8 +16,15 @@ class UpdateAdminRoleAction
     public function execute(Role $role, array $data): Role
     {
         return DB::transaction(function () use ($role, $data) {
-            if (!empty($data['name'])) {
-                $role->name = $data['name'];
+            if (!empty($data['display_name'])) {
+                $role->display_name = $data['display_name'];
+
+                if ($role->name !== 'admin') {
+                    $role->name = $data['name'] ?? (Str::slug($data['display_name']) ?: $data['display_name']);
+                }
+            }
+
+            if ($role->isDirty()) {
                 $role->save();
             }
 

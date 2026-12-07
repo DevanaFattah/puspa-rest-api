@@ -11,12 +11,7 @@ class ExportAttendanceRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        $user = $this->user();
-        if (!$user) {
-            return false;
-        }
-
-        return $user->hasRole(['admin', 'owner']);
+        return true;
     }
 
     /**

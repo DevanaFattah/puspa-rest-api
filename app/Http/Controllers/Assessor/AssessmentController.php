@@ -70,11 +70,6 @@ class AssessmentController extends Controller
 
         $validated['my_assessments'] = $request->boolean('my_assessments');
         $validated['status'] = $status;
-        $user = $request->user();
-
-        if (!$user->hasRole(['admin', 'asesor'])) {
-            return $this->errorResponse('Forbidden', ['error' => 'Hanya asesor dan admin yang memiliki izin untuk melihat daftar asesmen'], 403);
-        }
 
         $assessments = $this->assessmentService->getAssessmentsByType($validated);
 
@@ -105,11 +100,6 @@ class AssessmentController extends Controller
 
         $validated['my_patients'] = $request->boolean('my_patients');
         $validated['status'] = $status;
-        $user = $request->user();
-
-        if (!$user->hasRole(['admin', 'asesor'])) {
-            return $this->errorResponse('Forbidden', ['error' => 'Hanya asesor dan admin yang memiliki izin untuk melihat daftar asesmen'], 403);
-        }
 
         $assessments = $this->assessmentService->getAssessments($validated);
 

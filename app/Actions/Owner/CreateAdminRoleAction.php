@@ -4,6 +4,7 @@ namespace App\Actions\Owner;
 
 use App\Support\AdminMenuPermissionMap;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role;
 
@@ -15,8 +16,12 @@ class CreateAdminRoleAction
     public function execute(array $data): Role
     {
         return DB::transaction(function () use ($data) {
+            $displayName = $data['display_name'];
+            $slugName = $data['name'] ?? Str::slug($displayName);
+
             $role = Role::create([
-                'name' => $data['name'],
+                'name' => $slugName ?: $displayName,
+                'display_name' => $displayName,
                 'guard_name' => 'api',
             ]);
 

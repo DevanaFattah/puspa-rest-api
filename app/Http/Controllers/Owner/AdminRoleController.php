@@ -14,11 +14,17 @@ use App\Support\AdminMenuPermissionMap;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use Spatie\Permission\Models\Role;
 
 class AdminRoleController extends Controller
 {
     use ResponseFormatter;
+
+    private function formatDisplayName(Role $role): string
+    {
+        return $role->display_name ?: Str::title(str_replace('-', ' ', $role->name));
+    }
 
     /**
      * Display a listing of admin roles with checkedIds and user count.
@@ -34,11 +40,13 @@ class AdminRoleController extends Controller
             $permissionNames = $role->permissions->pluck('name')->toArray();
             $checkedIds = AdminMenuPermissionMap::permissionsToMenuIds($permissionNames);
             $usersCount = DB::table('model_has_roles')->where('role_id', $role->id)->count();
+            $displayName = $this->formatDisplayName($role);
 
             return [
                 'id' => (string) $role->id,
                 'name' => $role->name,
-                'desc' => $role->name === 'admin' ? 'Akses penuh seluruh modul operasional admin.' : "Mengelola tugas {$role->name}.",
+                'display_name' => $displayName,
+                'desc' => $role->name === 'admin' ? 'Akses penuh seluruh modul operasional admin.' : "Mengelola tugas {$displayName}.",
                 'checkedIds' => $checkedIds,
                 'users_count' => $usersCount,
             ];
@@ -54,13 +62,15 @@ class AdminRoleController extends Controller
     {
         $role = $action->execute($request->validated());
         $permissionNames = $role->permissions->pluck('name')->toArray();
+        $displayName = $this->formatDisplayName($role);
 
         return $this->successResponse([
             'id' => (string) $role->id,
             'name' => $role->name,
-            'desc' => "Mengelola tugas {$role->name}.",
+            'display_name' => $displayName,
+            'desc' => "Mengelola tugas {$displayName}.",
             'checkedIds' => AdminMenuPermissionMap::permissionsToMenuIds($permissionNames),
-        ], "Jenis admin '{$role->name}' berhasil dibuat", 201);
+        ], "Jenis admin '{$displayName}' berhasil dibuat", 201);
     }
 
     /**
@@ -70,10 +80,12 @@ class AdminRoleController extends Controller
     {
         $updated = $action->execute($role, $request->validated());
         $permissionNames = $updated->permissions->pluck('name')->toArray();
+        $displayName = $this->formatDisplayName($updated);
 
         return $this->successResponse([
             'id' => (string) $updated->id,
             'name' => $updated->name,
+            'display_name' => $displayName,
             'checkedIds' => AdminMenuPermissionMap::permissionsToMenuIds($permissionNames),
         ], 'Hak akses berhasil disimpan', 200);
     }
@@ -83,10 +95,10 @@ class AdminRoleController extends Controller
      */
     public function destroy(Role $role, DeleteAdminRoleAction $action): JsonResponse
     {
-        $roleName = $role->name;
+        $displayName = $this->formatDisplayName($role);
         $action->execute($role);
 
-        return $this->successResponse([], "Jenis admin '{$roleName}' berhasil dihapus", 200);
+        return $this->successResponse([], "Jenis admin '{$displayName}' berhasil dihapus", 200);
     }
 
     /**
@@ -95,6 +107,7 @@ class AdminRoleController extends Controller
     public function users(Role $role): JsonResponse
     {
         $users = User::role($role->name)->with('admin')->get();
+        $displayName = $this->formatDisplayName($role);
 
         $data = $users->map(function (User $user) {
             $name = $user->admin?->admin_name ?? $user->username;
@@ -112,7 +125,7 @@ class AdminRoleController extends Controller
             ];
         });
 
-        return $this->successResponse($data, "Daftar pengguna dengan peran '{$role->name}'", 200);
+        return $this->successResponse($data, "Daftar pengguna dengan peran '{$displayName}'", 200);
     }
 }
 

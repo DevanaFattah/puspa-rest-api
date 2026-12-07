@@ -27,7 +27,7 @@ class GetTherapySoapExportFilterOptionsAction
      */
     public function execute(User $user, array $filters = []): array
     {
-        $isAdmin = $user->hasRole('admin');
+        $isAdmin = $user->can('access_admin');
 
         // Admin behavior: all children & therapists open, with optional pairing by therapy_type / therapist_id
         if ($isAdmin) {

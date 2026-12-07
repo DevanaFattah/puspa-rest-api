@@ -86,7 +86,7 @@ class AdminMenuPermissionMap
      */
     public static function menuIdsToPermissions(array $menuIds): array
     {
-        $permissions = [];
+        $permissions = ['access_admin'];
         foreach ($menuIds as $menuId) {
             if (isset(self::MENU_TO_PERMISSIONS[$menuId])) {
                 $permissions = array_merge($permissions, self::MENU_TO_PERMISSIONS[$menuId]);

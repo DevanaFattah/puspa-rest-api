@@ -13,6 +13,9 @@ class RolePermissionSeeder extends Seeder
         app()[\Spatie\Permission\PermissionRegistrar::class]->forgetCachedPermissions();
 
         $permissions = [
+            // Admin Umbrella Access
+            'access_admin',
+
             // User Management
             'show_unverified_admins',
             'show_unverified_therapists',
@@ -74,7 +77,10 @@ class RolePermissionSeeder extends Seeder
 
         app()[\Spatie\Permission\PermissionRegistrar::class]->forgetCachedPermissions();
 
-        $owner = Role::firstOrCreate(['name' => 'owner', 'guard_name' => 'api']);
+        $owner = Role::firstOrCreate(
+            ['name' => 'owner', 'guard_name' => 'api'],
+            ['display_name' => 'Owner']
+        );
         $owner->syncPermissions([
             $createdPermissions['show_admins'],
             $createdPermissions['show_detail_admin'],
@@ -86,7 +92,10 @@ class RolePermissionSeeder extends Seeder
             $createdPermissions['show_detail_school'],
         ]);
 
-        $manager = Role::firstOrCreate(['name' => 'manager', 'guard_name' => 'api']);
+        $manager = Role::firstOrCreate(
+            ['name' => 'manager', 'guard_name' => 'api'],
+            ['display_name' => 'Manager']
+        );
         $manager->syncPermissions([
             $createdPermissions['show_admins'],
             $createdPermissions['show_detail_admin'],
@@ -98,8 +107,12 @@ class RolePermissionSeeder extends Seeder
             $createdPermissions['show_detail_school'],
         ]);
 
-        $admin = Role::firstOrCreate(['name' => 'admin', 'guard_name' => 'api']);
+        $admin = Role::firstOrCreate(
+            ['name' => 'admin', 'guard_name' => 'api'],
+            ['display_name' => 'Admin']
+        );
         $admin->syncPermissions([
+            $createdPermissions['access_admin'],
             $createdPermissions['show_admins'],
             $createdPermissions['show_detail_admin'],
             $createdPermissions['add_admin'],

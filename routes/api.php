@@ -164,7 +164,7 @@ Route::middleware('auth:sanctum')->group(function () {
     });
 
     // ================== ROLE OWNER, MANAGER & ADMIN (WITH PERMISSION CHECKS) ==================
-    Route::middleware(['role:admin|owner|manager', 'throttle:authenticated'])->group(function () {
+    Route::middleware(['role_or_permission:owner|manager|access_admin', 'throttle:authenticated'])->group(function () {
         Route::middleware('role_or_permission:owner|manager|show_admins')->group(function () {
             Route::get('/admins', [OwnerAdminUserManagement::class, 'indexAdmin']);
             Route::get('/admins/{admin}', [AdminUserManagement::class, 'showAdminDetail'])
@@ -223,7 +223,7 @@ Route::middleware('auth:sanctum')->group(function () {
     });
 
     // ================== SCHEDULES & PERMISSIONS - READ ACCESS ==================
-    Route::middleware(['role:admin|owner|manager|terapis|asesor|user', 'throttle:authenticated'])->group(function () {
+    Route::middleware(['role_or_permission:owner|manager|terapis|asesor|user|access_admin', 'throttle:authenticated'])->group(function () {
         Route::get('/schedules', [ScheduleController::class, 'index']);
         Route::get('/schedules/{schedule}', [ScheduleController::class, 'show'])
             ->whereUlid('schedule');
@@ -232,7 +232,7 @@ Route::middleware('auth:sanctum')->group(function () {
     });
 
     // ================== ROLE ADMIN (WITH PERMISSION CHECKS) ==================
-    Route::middleware(['role:admin|owner|manager', 'throttle:authenticated'])->group(function () {
+    Route::middleware(['role_or_permission:owner|manager|access_admin', 'throttle:authenticated'])->group(function () {
         Route::get('/admins/dashboard/stats', [AdminDashboard::class, 'index']);
         Route::get('/admins/dashboard/today-schedule', [AdminDashboard::class, 'todayTherapySchedule']);
         Route::get('/admins/profile', [AdminProfileManagement::class, 'showProfile']);
@@ -299,7 +299,7 @@ Route::middleware('auth:sanctum')->group(function () {
     });
 
     // ================== ROLE ADMIN, THERAPIST, ASSESSOR ==================
-    Route::middleware(['role:admin|terapis|asesor', 'throttle:authenticated'])->group(function () {
+    Route::middleware(['role_or_permission:terapis|asesor|access_admin', 'throttle:authenticated'])->group(function () {
         // for status pending using query: search
         // for status scheduled & completed using query: date, search
         Route::get('/observations/{status}', [AdminAssessorTherapistObservationManagement::class, 'indexByStatus']);
@@ -332,7 +332,7 @@ Route::middleware('auth:sanctum')->group(function () {
         });
 
         // ================== ROLE ASSESSOR & ADMIN ==================
-        Route::middleware(['role:admin|asesor', 'throttle:authenticated'])->group(function () {
+        Route::middleware(['role_or_permission:asesor|access_admin', 'throttle:authenticated'])->group(function () {
             Route::prefix('assessments')->group(function () {
                 Route::patch('/{assessment}', [AdminAssessmentManagement::class, 'updateAssessmentDate'])
                     ->whereNumber('assessment');
@@ -453,7 +453,7 @@ Route::middleware('auth:sanctum')->group(function () {
         });
     });
     // ================== ROLE ADMIN & ORANG TUA / USER ==================
-    Route::middleware(['verified', 'role:admin|user', 'throttle:authenticated'])->group(function () {
+    Route::middleware(['verified', 'role_or_permission:user|access_admin', 'throttle:authenticated'])->group(function () {
         // ================== SCHEDULES (JADWAL TERAPI) ==================
         Route::get('/schedules', [ScheduleController::class, 'index']);
         Route::get('/schedules/{schedule}', [ScheduleController::class, 'show'])

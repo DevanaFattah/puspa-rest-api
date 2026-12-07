@@ -11,10 +11,7 @@ class ExportTherapySoapRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        $user = $this->user();
-        if (!$user) return false;
-
-        return $user->hasRole(['admin', 'asesor', 'terapis']);
+        return true;
     }
 
     /**

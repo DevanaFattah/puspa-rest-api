@@ -12,7 +12,7 @@ class AssessmentPolicy
 
     public function viewAssessment(User $user, Assessment $assessment): bool
     {
-        if ($user->hasAnyRole(['admin', 'asesor'])) {
+        if ($user->can('access_admin') || $user->hasRole('asesor')) {
             return true;
         }
 

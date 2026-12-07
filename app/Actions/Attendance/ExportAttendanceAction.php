@@ -273,7 +273,7 @@ class ExportAttendanceAction
             ?? $user?->username
             ?? 'Admin Puspa';
 
-        $roleName = $user->hasRole('owner') ? 'Owner' : ($user->hasRole('admin') ? 'Administrator' : '');
+        $roleName = $user->hasRole('owner') ? 'Owner' : ($user->can('access_admin') ? 'Administrator' : '');
 
         $filterData = [
             'child_name'         => $children->count() === 1 ? ($children->first()->child_name ?? '-') : 'Semua Anak',

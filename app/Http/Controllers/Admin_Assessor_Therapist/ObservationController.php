@@ -49,7 +49,7 @@ class ObservationController extends Controller
     public function showDetailByType(Request $request, Observation $observation): JsonResponse
     {
         $user = auth()->user();
-        $isStaff = $user && ($user->hasRole('admin') || $user->hasRole('owner') || $user->hasRole('manager'));
+        $isStaff = $user && ($user->can('access_admin') || $user->hasRole('owner') || $user->hasRole('manager'));
         if (!$isStaff && $user && ($user->hasRole('terapis') || $user->hasRole('asesor'))) {
             $myTherapistId = $user->therapist?->id;
             if (!$myTherapistId || $observation->therapist_id !== $myTherapistId) {
