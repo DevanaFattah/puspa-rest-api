@@ -19,8 +19,8 @@ class UserLoginRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'identifier' => ['required', 'min:3', 'max:100'],
-            'password' => ['required', 'string', 'min:8', 'regex:/^(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).+$/'],
+            'identifier' => ['required', 'string', 'max:100'],
+            'password' => ['required', 'string'],
         ];
     }
 
@@ -28,10 +28,7 @@ class UserLoginRequest extends FormRequest
     {
         return [
             'identifier.required' => 'Email atau username wajib diisi.',
-            'identifier.min' => 'Email atau username minimal :min karakter.',
             'password.required' => 'Password wajib diisi.',
-            'password.min' => 'Password minimal :min karakter.',
-            'password.regex' => 'Password harus mengandung setidaknya satu huruf besar, satu angka, dan satu simbol.',
         ];
     }
 
