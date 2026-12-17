@@ -16,18 +16,30 @@ class AdminMenuPermissionMap
             'edit_admin',
             'delete_admin',
         ],
-        'terapis' => [
+        'terapis_show' => [
             'show_therapists',
             'show_detail_therapist',
+        ],
+        'terapis_create' => [
             'add_therapist',
+        ],
+        'terapis_edit' => [
             'edit_therapist',
+        ],
+        'terapis_delete' => [
             'delete_therapist',
         ],
-        'sekolah' => [
+        'sekolah_show' => [
             'show_schools',
             'show_detail_school',
+        ],
+        'sekolah_create' => [
             'add_school',
+        ],
+        'sekolah_edit' => [
             'edit_school',
+        ],
+        'sekolah_delete' => [
             'delete_school',
         ],
         'pasien_anak' => [

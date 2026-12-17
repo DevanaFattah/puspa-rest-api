@@ -39,6 +39,28 @@ class SchoolController extends Controller
         );
     }
 
+    public function options(Request $request): JsonResponse
+    {
+        $search = $request->query('search');
+
+        $schools = School::query()
+            ->when($search, function ($q, $search) {
+                $q->where('school_name', 'like', "%{$search}%")
+                  ->orWhere('npsn', 'like', "%{$search}%");
+            })
+            ->orderBy('school_name')
+            ->get(['id', 'school_name', 'jenjang']);
+
+        $data = $schools->map(fn ($s) => [
+            'id' => $s->id,
+            'nama' => $s->school_name,
+            'school_name' => $s->school_name,
+            'jenjang' => $s->jenjang,
+        ]);
+
+        return $this->successResponse($data, 'Daftar opsi sekolah berhasil diambil', 200);
+    }
+
     public function show(School $school): JsonResponse
     {
         $school->load('user:id,username,email,is_active')->loadCount('children');

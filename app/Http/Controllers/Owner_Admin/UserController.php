@@ -50,6 +50,23 @@ class UserController extends Controller
         return $this->successResponse($response, 'Daftar Semua Terapis', 200);
     }
 
+    public function therapistOptions(\Illuminate\Http\Request $request): JsonResponse
+    {
+        $section = $request->input('section') ?? $request->input('therapy_type');
+        $therapists = $this->therapistService->index($section);
+
+        $data = $therapists->map(function ($t) {
+            return [
+                'id' => $t->id,
+                'therapist_name' => $t->therapist_name,
+                'therapist_section' => $t->therapist_section,
+                'status' => $t->user?->is_active ? 'Terverifikasi' : 'Tidak Terverifikasi',
+            ];
+        })->values();
+
+        return $this->successResponse($data, 'Daftar Opsi Terapis', 200);
+    }
+
     public function indexChild(IndexChildRequest $request): JsonResponse
     {
         $children = $this->childService->getAllChild($request->validated());

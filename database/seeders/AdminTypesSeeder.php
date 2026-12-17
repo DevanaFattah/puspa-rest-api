@@ -25,14 +25,14 @@ class AdminTypesSeeder extends Seeder
             [
                 'name' => 'admin-presensi',
                 'display_name' => 'Admin Presensi',
-                'checkedIds' => ['dashboard', 'terapis', 'pasien_anak', 'presensi', 'ubah_profile', 'ubah_password'],
+                'checkedIds' => ['dashboard', 'terapis_show', 'pasien_anak', 'presensi', 'ubah_profile', 'ubah_password'],
             ],
             [
                 'name' => 'admin-layanan',
                 'display_name' => 'Admin Layanan',
                 'checkedIds' => [
                     'dashboard',
-                    'terapis',
+                    'terapis_show',
                     'pasien_anak',
                     'observasi',
                     'asesmen',

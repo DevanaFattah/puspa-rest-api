@@ -172,6 +172,7 @@ Route::middleware('auth:sanctum')->group(function () {
         });
 
         Route::middleware('role_or_permission:owner|manager|show_therapists')->group(function () {
+            Route::get('/therapists/options', [OwnerAdminUserManagement::class, 'therapistOptions']);
             Route::get('/therapists', [OwnerAdminUserManagement::class, 'indexTherapist']);
             Route::get('/therapists/{therapist}', [AdminUserManagement::class, 'showTherapistDetail'])
                 ->whereUlid('therapist');
@@ -185,6 +186,7 @@ Route::middleware('auth:sanctum')->group(function () {
 
         // School Read Access for Admin & Owner
         Route::middleware('role_or_permission:owner|manager|show_schools')->group(function () {
+            Route::get('/schools/options', [AdminSchoolManagement::class, 'options']);
             Route::get('/schools', [AdminSchoolManagement::class, 'index']);
             Route::get('/schools/{school}', [AdminSchoolManagement::class, 'show'])
                 ->whereUlid('school');

@@ -23,6 +23,13 @@ class StoreRescheduleRequest extends FormRequest
             'requested_by' => ['required', Rule::in(['children', 'therapist', 'guardian'])],
         ];
     }
+    
+    public function messages(): array
+    {
+        return [
+            'new_date.after_or_equal' => 'kocak',
+        ];
+    }
 
     public function withValidator($validator): void
     {
